@@ -31,7 +31,7 @@ if (process.env.NODE_ENV === 'production') {
   // process.cwd() ensures it works if run from root or server
   app.use(express.static(path.join(process.cwd(), 'client', 'dist')));
 
-  app.get('*', (req, res) =>
+  app.get(/^(.*)$/, (req, res) =>
     res.sendFile(path.join(process.cwd(), 'client', 'dist', 'index.html'))
   );
 } else {
